@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>😂 Surprise!</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+.box{
+    width:90%;
+    max-width:500px;
+}
+.bar{
+    width:100%;
+    height:25px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+.progress{
+    width:0%;
+    height:100%;
+    background:lime;
+    transition:.3s;
+}
+h1{
+    color:#00ff88;
+}
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1 id="title">Scanning...</h1>
+
+<p id="text">Preparing funny surprise...</p>
+
+<div class="bar">
+<div class="progress" id="progress"></div>
+</div>
+
+<button id="btn" style="display:none;">😂 Open Surprise</button>
+
+</div>
+
+<script>
+
+const params=new URLSearchParams(location.search);
+const name=params.get("name")||"Friend";
+
+let p=0;
+
+let scan=setInterval(()=>{
+
+p++;
+
+document.getElementById("progress").style.width=p+"%";
+
+if(p>=100){
+
+clearInterval(scan);
+
+document.getElementById("title").innerHTML="😂 GOT YOU!";
+document.getElementById("text").innerHTML=
+"Hello <b>"+name+"</b><br><br>You really waited for the scan 🤣<br><br>This was just a harmless prank made by your friend ❤️";
+
+document.getElementById("btn").style.display="inline-block";
+
+}
+
+},40);
+
+document.getElementById("btn").onclick=function(){
+
+document.body.style.background="#00aa55";
+
+document.body.innerHTML="<h1 style='font-size:50px;'>🎉😂 Surprise "+name+" 😂🎉<br><br>You have been pranked! 🤣</h1>";
+
+}
+
+</script>
+
+</body>
+</html>
